@@ -6,25 +6,13 @@ variable "project_name" {
 
 variable "service_name" {
   type        = string
-  description = "Public route-rewrite gateway service name."
+  description = "Railway gateway service name."
   default     = "twiggy-route-gateway"
-}
-
-variable "github_repository" {
-  type        = string
-  description = "Public GitHub repository in owner/name form."
-  default     = "shobhit75/submission"
-}
-
-variable "github_branch" {
-  type        = string
-  description = "Branch Railway should deploy."
-  default     = "main"
 }
 
 variable "twiggy_origin" {
   type        = string
-  description = "Published Floot origin, e.g. https://your-app.floot.app."
+  description = "Floot application API origin, without a path."
 
   validation {
     condition     = can(regex("^https://[^/]+$", var.twiggy_origin))
@@ -34,13 +22,12 @@ variable "twiggy_origin" {
 
 variable "subdomain" {
   type        = string
-  description = "Railway-provided gateway subdomain label."
-  default     = "twiggy-genie-gateway"
+  description = "Railway-generated service subdomain label."
+  default     = "twiggy-route-gateway-production"
 }
 
 variable "workspace_id" {
   type        = string
-  description = "Optional Railway workspace ID; leave null for a single-workspace token."
-  default     = null
-  nullable    = true
+  description = "Railway workspace that owns the project."
+  default     = "4be79b13-d0d2-40a6-8628-4d5a4468cb27"
 }
