@@ -1,0 +1,30 @@
+name: Twiggy gateway keep-alive and health
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check public Railway gateway
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL="https://twiggy-route-gateway-production.up.railway.app"
+          curl --fail --silent --show-error --max-time 15 "$URL/health" | tee /tmp/gateway-health.json
+          jq -e '.status == "ok"' /tmp/gateway-health.json
+
+      - name: Check upstream Twiggy health endpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL="https://twiggy-route-gateway-production.up.railway.app"
+          curl --fail --silent --show-error --max-time 20 "$URL/api/health" | tee /tmp/app-health.json
+          jq -e '.status == "ok"' /tmp/app-health.json
